@@ -1,0 +1,8 @@
+{
+  "name": "makeMove",
+  "version": "1.0.0",
+  "description": "落子",
+  "dependencies": {
+    "wx-server-sdk": "^4.0.2"
+  }
+}

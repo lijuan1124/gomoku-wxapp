@@ -1,0 +1,18 @@
+<!-- 好友排名 -->
+<view class="container">
+  <block wx:for="{{rankings}}" wx:key="name">
+    <view class="opponent-section {{item.isMe ? 'is-me' : ''}}">
+      <view class="opponent-rank {{item.rankClass}}">{{item.rankClass === 'top1' ? '1' : (item.rankClass === 'top2' ? '2' : (item.rankClass === 'top3' ? '3' : item.index + 1))}}</view>
+      <view class="opponent-info">
+        <text class="opponent-name">{{item.name}}</text>
+        <text class="opponent-summary">共{{item.total}}局 | {{item.wins}}胜{{item.losses}}负</text>
+      </view>
+      <text class="opponent-rate {{item.wrClass}}">{{item.pct}}%</text>
+    </view>
+  </block>
+
+  <view class="empty" wx:if="{{rankings.length === 0}}">
+    <text>还没有对战记录</text>
+    <text class="sub">打完一局就会有排名啦</text>
+  </view>
+</view>

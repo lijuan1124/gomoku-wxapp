@@ -1,0 +1,36 @@
+{
+  "cloud": true,
+  "pages": [
+    "pages/index/index",
+    "pages/history/history",
+    "pages/ranking/ranking"
+  ],
+  "window": {
+    "navigationBarTitleText": "好友五子棋大战",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F7F7"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#07C160",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "⚔ 对战"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "📊 记录"
+      },
+      {
+        "pagePath": "pages/ranking/ranking",
+        "text": "🏆 排名"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

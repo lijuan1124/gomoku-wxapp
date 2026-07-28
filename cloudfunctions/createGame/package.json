@@ -1,0 +1,8 @@
+{
+  "name": "createGame",
+  "version": "1.0.0",
+  "description": "创建新游戏",
+  "dependencies": {
+    "wx-server-sdk": "^4.0.2"
+  }
+}

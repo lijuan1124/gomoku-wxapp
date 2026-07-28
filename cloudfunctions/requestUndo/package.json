@@ -1,0 +1,8 @@
+{
+  "name": "requestUndo",
+  "version": "1.0.0",
+  "description": "悔棋请求与确认",
+  "dependencies": {
+    "wx-server-sdk": "^4.0.2"
+  }
+}

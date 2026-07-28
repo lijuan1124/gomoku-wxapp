@@ -1,0 +1,8 @@
+{
+  "name": "endGame",
+  "version": "1.0.0",
+  "description": "结束游戏（主动认输）",
+  "dependencies": {
+    "wx-server-sdk": "^4.0.2"
+  }
+}

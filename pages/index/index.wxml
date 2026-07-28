@@ -1,0 +1,123 @@
+<!-- 对战页 -->
+<view class="container">
+
+<!-- ====== 首页：选房间模式 ====== -->
+<view class="room-entry" wx:if="{{roomMode === ''}}">
+  <view class="room-title">好友对战</view>
+  <view class="nickname-bar">
+    <text class="nickname-show">昵称：{{myName}}</text>
+    <text class="nickname-edit" bindtap="onEditNickname">修改</text>
+  </view>
+  <view class="room-sub" style="margin-bottom:32rpx">创建房间，让好友输入号码加入</view>
+  <button class="room-btn create-btn" bindtap="onCreateRoom">创建房间</button>
+  <button class="room-btn join-btn" bindtap="onJoinRoom">加入房间</button>
+</view>
+
+<!-- ====== 创建房间 ====== -->
+<view class="room-entry" wx:if="{{roomMode === 'create' && !roomWaiting}}">
+  <view class="room-title">创建房间</view>
+  <view class="room-sub">悔棋次数：0-3 次</view>
+  <view class="undo-config-row">
+    <view class="undo-num-btn {{undoNum <= 0 ? 'disabled' : ''}}" bindtap="onUndoNumMinus">-</view>
+    <text class="undo-num-val">{{undoNum}}</text>
+    <view class="undo-num-btn {{undoNum >= 3 ? 'disabled' : ''}}" bindtap="onUndoNumPlus">+</view>
+  </view>
+  <button class="room-btn create-btn" bindtap="onConfirmCreate" style="margin-top: 48rpx">确认创建</button>
+  <button class="room-btn back-btn" bindtap="onBack">返回</button>
+</view>
+
+<!-- 等待玩家 -->
+<view class="room-entry" wx:if="{{roomMode === 'create' && roomWaiting}}">
+  <view class="room-title">等待对手加入</view>
+  <view class="room-code-big">{{roomCode}}</view>
+  <button class="copy-btn" bindtap="onCopyRoomCode">复制房间号</button>
+  <view class="room-sub">把房间号发给对方</view>
+  <button class="room-btn back-btn" bindtap="onBack">取消等待</button>
+</view>
+
+<!-- ====== 加入房间 ====== -->
+<view class="room-entry" wx:if="{{roomMode === 'join'}}">
+  <view class="room-title">加入房间</view>
+  <view class="room-sub">输入对方给的房间号</view>
+  <input class="room-code-input" placeholder="如 12345" maxlength="5" value="{{joinCode}}" bindinput="onJoinCodeInput" />
+  <button class="room-btn join-btn" bindtap="onConfirmJoin">加入</button>
+  <button class="room-btn back-btn" bindtap="onBack">返回</button>
+</view>
+
+<view class="match-bar" hidden="{{roomMode !== 'game'}}">
+  <text class="match-text">房间 {{roomCode}} | 你是<text class="hl">{{mySide === 'black' ? '黑子(先手)' : '白子(后手)'}}</text></text>
+</view>
+
+<view class="board-area" hidden="{{roomMode !== 'game'}}">
+  <canvas type="2d" id="boardCanvas" class="board-canvas" style="{{canvasStyle}}" disable-scroll="{{true}}" bindtouchstart="onBoardTouch" />
+</view>
+
+<block wx:if="{{roomMode === 'game'}}">
+
+  <view class="tap-hint">单击预览，再次点击确认落子</view>
+
+  <view class="player-row">
+    <view class="player-card {{currentPlayer === 'black' && !gameOver ? 'active' : ''}}">
+      <view class="stone black"></view>
+      <text class="nick">{{mySide === 'black' ? myName : opponentName}}</text>
+      <text class="undo-count {{p1UndoLeft <= 0 ? 'used' : ''}}" wx:if="{{maxUndo > 0}}">
+        {{p1UndoLeft <= 0 ? '悔棋已用完' : '可悔棋' + p1UndoLeft + '次'}}
+      </text>
+    </view>
+    <view class="player-card {{currentPlayer === 'white' && !gameOver ? 'active' : ''}}">
+      <view class="stone white"></view>
+      <text class="nick">{{mySide === 'white' ? myName : opponentName}}</text>
+      <text class="undo-count {{p2UndoLeft <= 0 ? 'used' : ''}}" wx:if="{{maxUndo > 0}}">
+        {{p2UndoLeft <= 0 ? '悔棋已用完' : '可悔棋' + p2UndoLeft + '次'}}
+      </text>
+    </view>
+  </view>
+
+  <!-- 计时器 -->
+  <view class="timer-bar" style="{{!gameOver ? '' : 'visibility:hidden'}}">
+    <text class="timer-text {{timer <= 10 && timerRunning ? 'timer-danger' : ''}}">⏱ {{timer + 's'}}</text>
+  </view>
+
+  <view class="btn-row">
+    <button class="btn btn-undo" wx:if="{{undoBtnShow}}" bindtap="onUndo" disabled="{{undoDisabled}}">悔棋</button>
+    <button class="btn btn-end" bindtap="onEnd" disabled="{{endDisabled}}">结束</button>
+  </view>
+</block>
+
+</view>
+
+<!-- 结束确认弹窗 -->
+<view class="modal-overlay" wx:if="{{showEndModal}}">
+<view class="modal-box">
+  <view class="modal-title">确认结束对局</view>
+  <view class="modal-desc">主动结束的一方将视为认输</view>
+  <view class="modal-buttons">
+    <button class="modal-cancel" bindtap="onEndReject">继续</button>
+    <button class="modal-danger" bindtap="onEndConfirm">结束</button>
+  </view>
+</view>
+</view>
+
+<!-- 胜负结果弹窗 -->
+<view class="modal-overlay" wx:if="{{showResultModal}}">
+<view class="modal-box">
+  <view class="modal-title">{{resultTitle}}</view>
+  <view class="modal-desc">{{resultDesc}}</view>
+  <view class="modal-buttons">
+    <button class="modal-cancel" bindtap="onResultRematch">再来一局</button>
+    <button class="modal-confirm" bindtap="onResultHome">返回首页</button>
+  </view>
+</view>
+</view>
+
+<!-- 再来一局确认弹窗 -->
+<view class="modal-overlay" wx:if="{{showRematchModal}}">
+<view class="modal-box">
+  <view class="modal-title">再来一局</view>
+  <view class="modal-desc">{{rematchRequester}} 邀请你再来一局</view>
+  <view class="modal-buttons">
+    <button class="modal-cancel" bindtap="onRematchReject">拒绝</button>
+    <button class="modal-confirm" bindtap="onRematchConfirm">接受</button>
+  </view>
+</view>
+</view>

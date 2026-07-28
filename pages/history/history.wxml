@@ -1,0 +1,45 @@
+<!-- 对战记录 -->
+<view class="container">
+  <!-- 战绩概览 -->
+  <view class="overview" wx:if="{{total > 0}}">
+    <view class="ring">
+      <view class="ring-text" style="color: {{ringColor}}">{{winRate}}%</view>
+    </view>
+    <view class="overview-detail">
+      <view class="overview-total">共 <text class="num">{{total}}</text> 局对战</view>
+      <view class="overview-break">
+        <text>胜 <text class="w">{{wins}}</text></text>
+        <text>负 <text class="l">{{losses}}</text></text>
+        <text>平 <text class="d">{{draws}}</text></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 按对手分组 -->
+  <block wx:for="{{opponentGroups}}" wx:key="oppName">
+    <view class="opp-section">
+      <view class="opp-header">
+        <text class="opp-name">{{item.oppName}}</text>
+        <text class="opp-rec">
+          共{{item.games.length}}局 | <text class="w">{{item.myWins}}胜</text> <text class="l">{{item.myLosses}}负</text>
+        </text>
+        <text class="opp-wr {{item.wrClass}}">{{item.winRate}}%</text>
+      </view>
+      <!-- 每局详情 -->
+      <block wx:for="{{item.games}}" wx:key="id" wx:for-item="g">
+        <view class="game-item">
+          <view class="mini-tag {{g.resultClass}}">{{g.resultIcon}}</view>
+          <view class="game-info">
+            <view class="game-date">{{g.date}}</view>
+            <view class="game-detail">{{g.detail}}</view>
+          </view>
+        </view>
+      </block>
+    </view>
+  </block>
+
+  <view class="empty" wx:if="{{total === 0}}">
+    <text>还没有对战记录</text>
+    <text class="sub">快去跟好友来一局吧</text>
+  </view>
+</view>
